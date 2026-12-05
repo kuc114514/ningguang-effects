@@ -2,7 +2,11 @@
 
 凝光视效研究与原创 Web Components：无框架依赖的胶囊导航、弹出菜单、弹簧滑块。
 
-[English](README.en.md) · **[在线可玩](https://kuc114514.github.io/ningguang-effects/)** · [下载 v1.1.0](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.1.0) · [完整 API](docs/components.md)
+[English](README.en.md) · **[在线可玩](https://kuc114514.github.io/ningguang-effects/)** · [v1.0.0 历史研究包](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0) · [完整 API](docs/components.md)
+
+## 开发状态
+
+v1.1.0 开发中，视觉验收未通过，尚无对应 Release，也未发布 npm。v1.0.0 仅为历史研究包，不包含新版组件。试验组件请使用 [main 源码 ZIP](https://github.com/kuc114514/ningguang-effects/archive/refs/heads/main.zip)，不是稳定发布包。
 
 ## 最快接入
 

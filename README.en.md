@@ -1,12 +1,12 @@
 # Ningguang Effects · 凝光视效
 
-[中文](README.md) · [Live playground](https://kuc114514.github.io/ningguang-effects/) · [v1.1.0 release](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.1.0) · [Full API](docs/components.md)
+[中文](README.md) · [Live playground](https://kuc114514.github.io/ningguang-effects/) · [v1.0.0 historical research package](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0) · [Full API](docs/components.md)
 
 Independent, original Web Components inspired by the visual relationships studied in this repository: translucent surfaces, directional highlights, pointer-following light and interruptible springs. Not official OPPO/ColorOS code, not the system renderer, not true refraction or dispersion. No framework, runtime dependencies, CDN, telemetry or component storage.
 
 ## Install / quick start
 
-Download the release ZIP, or copy `src/` intact. Serve over HTTP(S), not file:// (ES modules are subject to browser CORS restrictions).
+**v1.1.0 is in development, has not passed visual acceptance, and has no Release or npm publication.** v1.0.0 is a historical research package, not the new components. Download the [main source ZIP](https://github.com/kuc114514/ningguang-effects/archive/refs/heads/main.zip), or copy `src/` intact from main. This is experimental source, not a stable release. Serve over HTTP(S), not file:// (ES modules are subject to browser CORS restrictions).
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
