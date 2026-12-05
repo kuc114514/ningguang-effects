@@ -1,5 +1,7 @@
 # 设计 token 与证据索引
 
+> 历史档案：本文对应早期组件或静态研究，不是当前 surface API。[档案目录](archive/README.md) · [当前项目](../README.md)
+
 凝光参数请先看[复刻手册参数表](material-replication.md#5-参数表调参顺序与复刻误差)，实验默认值全部为 D 原创近似；APK 的创建菜单模糊进度乘数30（送入 RenderEffect 的局部像素尺度）、饱和1.8（无量纲）、工具栏 blur builder 默认30的定义/调用与条件在[专项证据](material-evidence.md#41-创建菜单模糊和饱和是真实调用不是形容词)。不能将 Android 半径直接当 CSS sigma，也不能作为系统全局 token。
 
 S1=资源定义；S2=业务引用/静态调用；D=演示自定。S1/S2 的高置信度只对静态事实，运行效果未验证。以下路径均相对于原 APK 解码根目录，不是本仓库中的厂商文件。
@@ -48,4 +50,4 @@ S1=资源定义；S2=业务引用/静态调用；D=演示自定。S1/S2 的高�
 
 另对完整新解码中的四个 Smali 做字节比较：NoteCardView、HomeBottomNavigationLayout、home/search/manager/m、AINoteHomeActivity。均一致。其他文件为原目录静态辅助查看，没有把所有文件都称为独立复核通过。
 
-供后续拥有合法样本的人重做：使用 Apktool 2.12.1 解码 APK；核对 README 的 SHA-256 与版本；按本页符号检索；逐层解析 @dimen / @style / ?attr，优先业务调用链，单独记录限定符。不要为了复现本报告而上传 APK、完整资源或 Smali。
+供后续拥有合法样本的人重做：使用 Apktool 2.12.1 解码 APK；核对[档案目录](archive/README.md)的 SHA-256 与版本；按本页符号检索；逐层解析 @dimen / @style / ?attr，优先业务调用链，单独记录限定符。不要为了复现本报告而上传 APK、完整资源或 Smali。

@@ -1,18 +1,46 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>通用 DOM 材质体验 · 凝光研究</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eff0f4"><title>按钮 · 凝光视效</title>
 <style>
-:root{background:#eff0f4;color:#252825;font:16px/1.6 system-ui}*{box-sizing:border-box}body{margin:24px}main{max-width:760px;margin:auto}h1{font-size:26px}h2{font-size:20px}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.controls button{padding:10px 16px;border:1px solid #8886;border-radius:14px;background:#ffffffb0;color:#252825;font:inherit;cursor:pointer}.controls button[aria-pressed=true]{outline:2px solid #58796b}.gallery{display:flex;flex-wrap:wrap;gap:28px;align-items:center;padding:28px 8px}.surface-host{background:transparent;color:#252825;flex:none}.surface-host button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}.surface-host button:focus-visible{outline:2px solid #467c65;outline-offset:-5px;border-radius:inherit}.surface-host button:disabled{opacity:.38;cursor:not-allowed}.surface-host button[aria-pressed=true]{color:#24634a;background:#417c681a}.surface-host svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}.content{padding:24px}#card,#field{max-width:520px;margin:36px 0}input{font:inherit;width:100%;padding:12px;border:1px solid #9995;background:transparent;border-radius:12px;touch-action:auto}.tag{display:inline-block;background:#417c681a;padding:6px 12px;border-radius:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}a{color:inherit}small{opacity:.75}output{display:block;min-height:26px}.dark{color:#f1f2f4}.note{max-width:680px}
-</style><main><h1>通用 DOM 材质体验</h1><p class="note">统一 attach API，按钮、卡片与输入容器共享触摸动力学。默认柔灰承载背景便于观察原有边光；不是增加光强，也不是系统折射 shader。组件宿主仍透明。</p>
-<div class="controls" aria-label="承载背景"><button data-bg="#ffffff" aria-pressed="false">白</button><button data-bg="#eff0f4" aria-pressed="true">参考灰</button><button data-bg="#303238" aria-pressed="false">深灰</button></div><small>参考灰 #eff0f4：来自私有录屏平坦背景观测的近似；深灰仅用于对照，不代表原版夜间材质。</small>
-<h2>形状与状态</h2><div id="gallery" class="gallery"></div><output id="actionStatus" aria-live="polite">按压、拖动后松手；短按执行，拖动不触发点击。</output><div class="controls"><button id="resetAll">复位所有表面</button></div>
-<article id="card" class="surface-host"><div class="content"><h2>内容卡片 · 半透明档</h2><p>标题、段落、边缘与投影使用同一变换壳。保留现有 DOM 节点及事件，不是任意复杂路径渲染器。</p><span class="tag">原创内容 · 共享模型</span></div></article>
-<section id="field" class="surface-host"><div class="content"><label>可编辑输入容器<input aria-label="演示输入" placeholder="正常编辑，不拦截输入拖选"></label><p>输入内部保留默认交互；容器边缘支持按压，纵向滚动优先。</p></div></section>
-<div class="controls"><button id="run">运行通用引擎验证</button><a href="tests.html">完整回归</a><a href="index.html">顶部组件 / 菜单</a><a href="SURFACE.md">接入与边界</a></div><pre id="result">等待验证</pre></main>
-<script src="motion-math.js"></script><script src="surface-engine.js"></script><script>
-window.surfaces=[];const specs=[['圆形',64,64,'ellipse','plus'],['圆角方',72,72,'roundrect','grid'],['胶囊',144,52,'pill','胶囊'],['图文按钮',164,56,'pill','图文','plus'],['宽按钮',264,54,'roundrect','宽按钮'],['小按钮',88,40,'pill','小按钮'],['选中',112,48,'pill','已选中'],['禁用',112,48,'pill','已禁用']];
-const icons={plus:'<path d="M12 4v16M4 12h16"/>',grid:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>'};const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>';
-for(const [label,w,h,shape,text,symbol] of specs){const host=document.createElement('div');host.className='surface-host';host.style.width=w+'px';const b=document.createElement('button');b.style.height=h+'px';b.setAttribute('aria-label',label);b.innerHTML=icons[text]?icon(text):(symbol?icon(symbol):'')+text;if(label==='选中')b.setAttribute('aria-pressed','true');if(label==='禁用'){b.disabled=true;host.setAttribute('aria-disabled','true')}host.append(b);gallery.append(host);surfaces.push(NingguangSurface.attach(host,{shape,radius:20,material:label==='宽按钮'?'opaque':'translucent'}));b.onclick=()=>{if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');actionStatus.textContent='已执行：'+label;};}
-surfaces.push(NingguangSurface.attach('#card',{radius:28,press:false}),NingguangSurface.attach('#field',{radius:22,press:false,touchAction:'pan-y'}));
-for(const b of document.querySelectorAll('[data-bg]'))b.onclick=()=>{document.documentElement.style.background=b.dataset.bg;document.documentElement.classList.toggle('dark',b.dataset.bg==='#303238');for(const q of document.querySelectorAll('[data-bg]'))q.setAttribute('aria-pressed',q===b);};resetAll.onclick=()=>{for(const a of surfaces){a.cancel();a.advance(900)}actionStatus.textContent='已复位';};
-async function run(){try{const response=await fetch('surface.browser-test.js');if(!response.ok)throw Error(response.status);window.surfaceResults=eval(await response.text());result.textContent=JSON.stringify(surfaceResults,null,2)}catch(e){window.surfaceResults={error:String(e)};result.textContent=String(e)}}document.querySelector('#run').onclick=run;
-</script></html>
+:root{background:#eff0f4;color:#303632;font:16px/1.5 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh}main{width:min(100% - 64px,320px);margin:0 auto;padding: max(64px,env(safe-area-inset-top)) 0 40px}.row{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:28px}.surface-host{background:transparent;flex:none}.surface-host button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:100%;border:0;padding:0;background:transparent;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.surface-host button:focus-visible{outline:2px solid #527564;outline-offset:-5px;border-radius:inherit}.surface-host button:disabled{opacity:.35;cursor:not-allowed}.surface-host button[aria-pressed=true]{color:#2f6650;background:#417c6814}.surface-host svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#field{width:100%;margin-top:36px}input{display:block;width:100%;height:56px;padding:0 20px;border:0;background:transparent;color:inherit;font:inherit;outline-offset:-5px;border-radius:18px;touch-action:auto}input::placeholder{color:#7e8581}.status{min-height:24px;margin:22px 0 0;text-align:center;color:#737b76;font-size:13px}#wide{width:100%}@media(max-width:360px){main{width:calc(100% - 48px)}.row{gap:20px}}
+</style>
+</head>
+<body><main aria-label="按钮体验">
+<div class="row">
+<div class="surface-host" data-shape="ellipse" style="width:60px;height:60px"><button type="button" aria-label="添加" data-action="已添加"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="surface-host" data-shape="roundrect" style="width:60px;height:60px"><button type="button" aria-label="视图" data-action="已切换视图"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button></div>
+<div class="surface-host" data-shape="ellipse" style="width:60px;height:60px"><button type="button" aria-label="更多" data-action="更多"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+</div>
+<div class="row">
+<div class="surface-host" data-shape="pill" style="width:112px;height:50px"><button type="button" data-action="已打开">打开</button></div>
+<div class="surface-host" data-shape="pill" style="width:128px;height:50px"><button type="button" data-action="已新建"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>新建</button></div>
+</div>
+<div class="row">
+<div class="surface-host" data-shape="pill" style="width:112px;height:46px"><button type="button" aria-pressed="true" data-action="收藏">已收藏</button></div>
+<div class="surface-host" data-shape="pill" aria-disabled="true" style="width:128px;height:46px"><button type="button" disabled>不可用</button></div>
+</div>
+<div class="row"><div id="wide" class="surface-host" data-shape="roundrect" data-material="opaque" style="height:52px"><button type="button" data-action="已完成">完成</button></div></div>
+<div id="field" class="surface-host"><input type="text" aria-label="输入内容" placeholder="写点什么…" autocomplete="off"></div>
+<output id="status" class="status" aria-live="polite"></output>
+</main>
+<script src="motion-math.js"></script><script src="surface-engine.js"></script>
+<script>
+const surfaces=[];
+for(const host of document.querySelectorAll('[data-shape]')){
+  host.querySelector('button').style.height=host.style.height;
+  surfaces.push(NingguangSurface.attach(host,{shape:host.dataset.shape,radius:18,material:host.dataset.material||'translucent'}));
+}
+surfaces.push(NingguangSurface.attach('#field',{radius:18,press:false,touchAction:'pan-y'}));
+for(const button of document.querySelectorAll('[data-action]'))button.addEventListener('click',()=>{
+  let message=button.dataset.action;
+  if(button.hasAttribute('aria-pressed')){
+    const selected=button.getAttribute('aria-pressed')!=='true';
+    button.setAttribute('aria-pressed',String(selected));
+    button.textContent=selected?'已收藏':'收藏';message=selected?'已收藏':'已取消收藏';
+  }
+  document.querySelector('#status').textContent=message;
+});
+</script>
+</body></html>

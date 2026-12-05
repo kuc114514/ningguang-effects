@@ -1,6 +1,8 @@
 # 凝光视效：证据、机制与不可见边界
 
-核验日期：2026-12-05。先看[可执行复刻手册](material-replication.md)，再用本页判断哪些可以映射、哪些只能近似。研究对象仍是 README 所列 SHA-256 的原 APK；本轮只读独立七 DEX 复解码，不读取修改版作为证据。
+> 历史档案：本文对应早期组件或静态研究，不是当前 surface API。[档案目录](archive/README.md) · [当前项目](../README.md)
+
+核验日期：2026-12-05。先看[可执行复刻手册](material-replication.md)，再用本页判断哪些可以映射、哪些只能近似。研究对象为[档案目录](archive/README.md)所列 SHA-256 样本，依据独立七 DEX 解码结果。
 
 ## 1. 官方名称与 ColorOS 17 归属：这次已获得明确证据
 
@@ -8,11 +10,11 @@
 
 页面随附的第一方脚本 https://www.coloros.com/version/coloros17/assets/index-DwJwDitI.js 中，桌面、手机和平板产品介绍均存在标题“凝光视效，自然通透”；短引文：“凝光跟随手指自然流动，并以不同形态指引你状态与进程。”同一模块还描述点按与拖动中的拉伸、受力挤压、回弹。动态轮播内容在首次 DOM 文本提取时未显示；通过页面实际加载脚本补核，而不是将首屏缺字判作不存在。
 
-上述 URL 的**查阅日期**为 2026-12-05；页面未提供可确认的单篇发布日期，不将版权年份、构建戳或资源哈希当发布日期。官网说明各功能分属不同版本、不同机型可能有差异。此次可以使用官方称谓“凝光视效”，不再只能称“用户称谓”；但不能由 Notes 17.10.50 推导系统版本或宣称每个材质类就是凝光的唯一实现。尝试 OPPO 的 `/cn/coloros16/`、`/cn/coloros/` 未取得相同术语证据；最后以 ColorOS 官方真实入口及其对应资源为准。
+上述 URL 的**查阅日期**为 2026-12-05；页面未提供可确认的单篇发布日期，不将版权年份、构建戳或资源哈希当发布日期。官网说明各功能分属不同版本、不同机型可能有差异。官方称谓“凝光视效”已核实；但不能由 Notes 17.10.50 推导系统版本或宣称每个材质类就是凝光的唯一实现。尝试 OPPO 的 `/cn/coloros16/`、`/cn/coloros/` 未取得相同术语证据；最后以 ColorOS 官方真实入口及其对应资源为准。
 
 ## 2. 证据阅读规则
 
-沿用 S1=静态定义、S2=引用/调用、R=真机（本次无）、D=原创演示。新增标注 **S2-L** 表示库内部调用，**S2-A** 表示业务到库的连接；都不能替代运行验证。下列文件相对独立原 APK 解码根，路径只用于合法持有样本者复查，不公开厂商完整文件。数字的“高”置信度仅对静态事实。
+沿用 S1=静态定义、S2=引用/调用、R=真机（未验证）、D=原创演示。新增标注 **S2-L** 表示库内部调用，**S2-A** 表示业务到库的连接；都不能替代运行验证。下列文件相对独立原 APK 解码根，路径只用于合法持有样本者复查，不公开厂商完整文件。数字的“高”置信度仅对静态事实。
 
 ## 3. 存在 / 未发现 / 系统不可见矩阵
 
@@ -51,7 +53,7 @@
 
 ### 4.2 光场：触点更新、漫反射风格，而非镜面/折射万能解释
 
-首页布局用 COUIBottomFloatingNavigationBar；其菜单体系的 `BaseBottomFloatingMenuView` 有 `dispatchDraw` 附近的光场绘制、触摸转发、`initSpotLightEffect`、`isSpotLightEffectEnable` 等条件。`:1028` 选择 `TYPE_OPAQUE_MEDIUM_2`，这也提醒我们**透明不是所有状态的前提**。
+首页布局用 COUIBottomFloatingNavigationBar；其菜单体系的 `BaseBottomFloatingMenuView` 有 `dispatchDraw` 附近的光场绘制、触摸转发、`initSpotLightEffect`、`isSpotLightEffectEnable` 等条件。`:1028` 选择 `TYPE_OPAQUE_MEDIUM_2`，这说明**透明不是所有状态的前提**。
 
 `COUISpotLightEffectDrawable.setLightPositionByPointerIndex` 取 MotionEvent 坐标；`onBoundsChange` 更新分辨率；`onTouchEvent` 更新位置及 glow/extinguish。`SpotLightShader.flushIfDirty` 将位置/高度、光色/环境项、照明参数、分辨率组写入 RuntimeShader。检查实际内嵌程序后确认：使用平面法线、光源方向点积的漫反射风格项和径向衰减，并有抖动/后处理；未在此程序看到背景纹理 sampler 的折射采样。只公开数学类别，不发布其 shader 正文或翻译复制实现。
 
@@ -86,6 +88,6 @@ rg -l -i 'refraction|refract|dispersion|chromatic' smali* assets
 
 ## 6. 后续真机验证协议
 
-记录机型、系统完整构建号、Notes 版本、主题、密度、刷新率、动画等级与省电状态；固定相同内容，使用纯色/黑白网格/彩色/文字背景，对按下、移动、抬起、快速反向和取消分帧。网格直线若出现局部弯曲且随轮廓变化，才继续验证折射；彩边必须排除视频压缩、子像素文字、色差与普通渐变。用静态相机和固定曝光比较移动光源与背景运动；检查 reduced motion / 高对比替代。此任务不需要先取得这些素材才能做独立近似，但不得宣称已完成原机还原。
+记录机型、系统完整构建号、Notes 版本、主题、密度、刷新率、动画等级与省电状态；固定相同内容，使用纯色/黑白网格/彩色/文字背景，对按下、移动、抬起、快速反向和取消分帧。网格直线若出现局部弯曲且随轮廓变化，才继续验证折射；彩边必须排除视频压缩、子像素文字、色差与普通渐变。用静态相机和固定曝光比较移动光源与背景运动；检查 reduced motion / 高对比替代。独立近似不等于已经完成原机还原。
 
 返回：[复刻手册](material-replication.md) · [tokens](tokens.md) · [总体研究](research.md)

@@ -1,6 +1,8 @@
-# 凝光视效组件 API · v1.1.0
+# 早期 Web Components API（未发布）
 
-[中文首页](../README.md) · [English](../README.en.md) · [在线可玩](https://kuc114514.github.io/ningguang-effects/)
+> 历史档案：本文对应早期组件或静态研究，不是当前 surface API。[档案目录](archive/README.md) · [当前项目](../README.md)
+
+[中文首页](../README.md) · [English](../README.en.md) · [历史组件演示](../archive/components.html)
 
 ## 接入
 
@@ -20,7 +22,7 @@
 </script>
 ```
 
-在仓库根目录 `python3 -m http.server 8080 --bind 127.0.0.1`，访问 http://127.0.0.1:8080/ 。ESM 的 file:// 加载受 CORS/浏览器限制，必须 HTTP(S)；不使用在线模块/CDN。`npm pack` 可生成私下分发包；package.json 的 private:true 刻意阻止误发布，包名尚未正式保留。默认导入自动注册三个标签，重复导入不重复 define。不要在组件定义前设置 JS 属性（先 await whenDefined）。
+在仓库根目录 `python3 -m http.server 8080 --bind 127.0.0.1`，访问 http://127.0.0.1:8080/archive/components.html 。ESM 的 file:// 加载受 CORS/浏览器限制，必须 HTTP(S)；不使用在线模块/CDN。`npm pack` 可生成私下分发包；package.json 的 private:true 刻意阻止误发布，包名尚未正式保留。默认导入自动注册三个标签，重复导入不重复 define。不要在组件定义前设置 JS 属性（先 await whenDefined）。
 
 ## 通用
 
@@ -70,4 +72,4 @@
 
 需现代 Custom Elements、Shadow DOM、ESM、Pointer Events、ResizeObserver、AbortSignal listener、inert。无 backdrop-filter 时不透明底回退；forced-colors 使用系统色。CSS 圆角为普通圆弧。嵌套 backdrop root、任意背景对比度、旧 WebView 等由宿主验收。不承诺跨浏览器一致，更不承诺60/120fps。
 
-实测与未测：[v1.1.0 验证记录](component-verification.md)。自动测试页面：[tests](../tests/index.html)，不需要 npm。可选 Playwright 测试脚本保留但本次未成功运行；不要把它当通过结果。
+实测与未测：[早期组件验证](component-verification.md)。自动测试页面：[tests](../tests/index.html)，不需要 npm。可选 Playwright 测试脚本保留但尚无成功运行记录；不要把它当通过结果。

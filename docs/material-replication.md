@@ -1,6 +1,8 @@
 # 凝光视效复刻手册：从零搭建可运行材料实验室
 
-**本报告第一重点是让你做出来，而不是背营销术语。** 成品：[独立材料实验室源码](../demo/material-lab.html)。下载后可直接打开；GitHub 的 HTML 文件页不是在线网站。已有[笔记演示](../demo/index.html)保持独立，不替换其业务交互。
+> 历史档案：本文对应早期组件或静态研究，不是当前 surface API。[档案目录](archive/README.md) · [当前项目](../README.md)
+
+本手册说明早期材料实验室的实现方式。成品：[独立材料实验室源码](../demo/material-lab.html)。下载后可直接打开；GitHub 的 HTML 文件页不是在线网站。已有[笔记演示](../demo/index.html)保持独立，不替换其业务交互。
 
 这里复刻的是“通透底材 + 有方向的亮边 + 随触点变化的光场 + 有惯性的形变”这一设计关系。官方确实将其称为 ColorOS 17 的“凝光视效”，见[一手资料及 APK 证据](material-evidence.md)。**本实验室全部视觉参数、CSS 和 JS 都是原创近似，不是提取、翻译或精确重建厂商 shader。没有真实背景折射、色散或焦散模拟。**
 
@@ -191,13 +193,13 @@ fun applySampleEffect(snapshot: ImageView, radiusPx: Float, saturation: Float) {
 
 Compose 接入可用 AndroidView 包装这个背景 ImageView，再以 Canvas `drawRoundRect` / Brush.radialGradient 画光与细边；前景 Row/Text 位于最后。用 pointerInput 更新独立的触点状态，Animatable 或 `spring(dampingRatio,stiffness)`控制几何；本手册 response 与 Compose stiffness 单位不同，质量归一时 `stiffness≈(2π/response)²` 仅为原创映射起点，仍要校验引擎阈值与坐标单位。不要把 response 秒直接传给 stiffness。
 
-API33 若改用 RuntimeShader：构造自写 AGSL（不提取厂商程序），以 uniform shader 传入自有背景；用 `RenderEffect.createRuntimeShaderEffect(shader,"content")` 时 content 指输入 RenderNode 输出，不是屏幕后景。uniform 要随 size/density 变化更新；处理软件渲染/设备限制，降到 API31 模糊或不透明卡片。本次未提供完整 Gradle 工程，也未宣称 Kotlin/AGSL 已通过设备编译；Web 三文件是已运行交付基线。
+API33 若改用 RuntimeShader：构造自写 AGSL（不提取厂商程序），以 uniform shader 传入自有背景；用 `RenderEffect.createRuntimeShaderEffect(shader,"content")` 时 content 指输入 RenderNode 输出，不是屏幕后景。uniform 要随 size/density 变化更新；处理软件渲染/设备限制，降到 API31 模糊或不透明卡片。尚未提供完整 Gradle 工程，也未宣称 Kotlin/AGSL 已通过设备编译；Web 三文件是已运行交付基线。
 
 禁止在通用第三方应用中反射调用 `OplusViewBackgroundRenderEffect` 或 `OplusMaterialUtil` 并称稳定方案：签名、SDK能力、框架与机型依赖都可能不满足。
 
 ## 8. 性能、浏览器支持与降级
 
-优先 capability detection 而非 UA/版本表：CSS.supports 检查 backdrop-filter及前缀；mask不支持则普通边框。Chrome/Edge/Firefox/Safari 的现代版本存在实现，但老 WebView、驱动、透明合成层和嵌套裁切行为不同，本次实际测试仅覆盖 Android 内置浏览器，不冒称全浏览器验收。
+优先 capability detection 而非 UA/版本表：CSS.supports 检查 backdrop-filter及前缀；mask不支持则普通边框。Chrome/Edge/Firefox/Safari 的现代版本存在实现，但老 WebView、驱动、透明合成层和嵌套裁切行为不同，已有实际测试仅覆盖 Android 内置浏览器，不冒称全浏览器验收。
 
 - 不支持背景滤镜时 tint 提高到 .94；显式高可读模式使用不透明色。停止宣称仍有磨砂。
 - 大半径、大面积、多层 backdrop 会增加离屏纹理带宽。控制为一张可见面板，先减采样面积再减 blur；设备级性能必须 profiling，不能无测量声称60/120fps。

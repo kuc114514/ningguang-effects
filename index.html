@@ -1,8 +1,31 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#eef2f8"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#101823"><title>凝光视效 · Components</title><link rel="stylesheet" href="site/site.css"><script type="module" src="site/site.js"></script></head><body><header><a class="brand" href="./">凝光视效 <small> / v1.1.0 开发中</small></a><a href="https://github.com/kuc114514/ningguang-effects">源码 ↗</a></header><main><section class="intro"><p class="eyebrow">MATERIAL / INTERACTION / WEB COMPONENTS</p><h1>光随触点，<br>交互有分寸。</h1><p class="lede">三个实验性原生组件，视觉待重新校准。<br>尚未通过视觉验收；无 v1.1.0 Release。</p><p><a href="top-actions/" style="font-size:1.2rem;font-weight:700">打开透明独立效果 · 搜索 / 更多 ↗</a></p><div class="settings"><label>外观 <select id="theme"><option value="light">浅色</option><option value="dark">深色</option><option value="auto">跟随系统</option></select></label><label><input id="opaque" type="checkbox"> 高可读</label><label><input id="motion" type="checkbox"> 减少动态</label></div></section><section class="gallery" aria-label="可交互组件"><article><div class="meta"><span>01 / CAPSULE</span><h2>胶囊导航</h2><p>点击切换，方向键连续选择。</p></div><div class="stage"><ng-capsule label="内容分类" items='[{"value":"daily","label":"日常"},{"value":"ideas","label":"灵感"},{"value":"saved","label":"收藏"}]' value="daily"></ng-capsule></div><output id="nav-state">当前：daily</output></article><article><div class="meta"><span>02 / MENU</span><h2>弹出菜单</h2><p>展开操作，Escape 收起并恢复焦点。</p></div><div class="stage menu-stage"><ng-menu label="新建内容 ＋" items='[{"value":"note","label":"新建笔记"},{"value":"list","label":"待办清单"},{"value":"folder","label":"新建分组"}]'></ng-menu></div><output id="menu-state">选择一个操作</output></article><article><div class="meta"><span>03 / SLIDER</span><h2>弹簧滑块</h2><p>拖动与释放共用同一速度状态。</p></div><div class="stage"><ng-slider label="光感强度" value="42"></ng-slider></div><output id="slider-state">强度：42</output></article></section><section class="integration"><div><p class="eyebrow">NO FRAMEWORK. NO CDN.</p><h2>几行 HTML，放进你的页面。</h2><p>下载源码，用静态 HTTP 服务启动。组件不请求网络，不采集数据；所有样式留在 Shadow DOM 内。</p><a href="docs/components.md">API 与接入说明 ↗</a></div><div><pre><code id="snippet">&lt;script type="module" src="./src/index.js"&gt;&lt;/script&gt;
-&lt;ng-slider label="音量" value="42"&gt;&lt;/ng-slider&gt;
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="原创 Web surface 材质与触摸动效：通用 DOM 引擎与搜索菜单适配器，共享动力学核心。">
+<title>凝光视效 · Surface 与触摸动效</title>
+<style>
+:root{font:16px/1.7 system-ui,sans-serif;color:#252b2b;background:#eff0f4}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:960px;margin:auto;padding:24px}header,nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}a{color:#245f50;text-underline-offset:4px}h1{font-size:clamp(32px,7vw,56px);line-height:1.2;margin:20px 0}h2{font-size:24px}h3{margin-top:0}.intro{padding:36px 0}.label{font-size:13px;letter-spacing:.12em}.lede{max-width:680px}.primary{display:inline-block;background:#245f50;color:white;border-radius:14px;padding:12px 22px;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.card{background:#ffffffa6;border:1px solid white;border-radius:24px;padding:24px}.note{color:#555e5e}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;background:#fff9;border-radius:16px;font-size:13px}footer{font-size:14px;border-top:1px solid #cbd0d0}a:focus-visible{outline:3px solid #245f50;outline-offset:5px}
+</style>
+</head>
+<body>
+<header><strong>凝光视效 / main · 实验性源码</strong><nav aria-label="项目"><a href="https://github.com/kuc114514/ningguang-effects">GitHub 源码</a><a href="README.en.md" lang="en">English</a></nav></header>
+<main>
+<section class="intro"><p class="label">SURFACE / MATERIAL / TOUCH MOTION</p><h1>材质与触摸动效，<br>从一个 surface 开始。</h1><p class="lede">通用 DOM 表面引擎与搜索／更多 SVG 适配器，共享动力学核心。按钮、卡片、输入容器保留原有 DOM 与业务交互；无框架、无 CDN。</p><nav aria-label="快速体验"><a class="primary" href="top-actions/surface.html">体验通用 Surface</a><a href="top-actions/">体验搜索／更多</a></nav><p class="note">非官方原创近似。不是系统渲染器，不承诺视觉 1:1、真实折射或已验收帧率。</p></section>
+<section aria-labelledby="start"><h2 id="start">接入与文档</h2><div class="grid"><article class="card"><h3>通用 DOM 引擎</h3><p>圆角矩形、胶囊与椭圆；半透明／不透明材质，按压、拖动与回弹。</p><a href="top-actions/SURFACE.md">Surface API 与配置 →</a></article><article class="card"><h3>顶部操作适配器</h3><p>透明搜索／更多按钮、搜索展开与菜单。使用独立 SVG 渲染，共享运动模型。</p><a href="top-actions/REUSE.md">Top-actions API 与事件 →</a></article></div>
+<pre><code>&lt;div id="surface" style="width:160px"&gt;
+  &lt;button style="width:100%;height:52px"&gt;操作&lt;/button&gt;
+&lt;/div&gt;
+&lt;script src="./top-actions/motion-math.js"&gt;&lt;/script&gt;
+&lt;script src="./top-actions/surface-engine.js"&gt;&lt;/script&gt;
 &lt;script&gt;
- document.querySelector('ng-slider')
-  .addEventListener('ng-change', e =&gt; {
-    console.log(e.detail.value);
+  const surface = NingguangSurface.attach('#surface', {
+    shape: 'pill', material: 'translucent', radius: 24
   });
-&lt;/script&gt;</code></pre><button id="copy" type="button">复制示例</button><span id="copy-state" role="status"></span></div></section><footer><p>非官方原创近似。不是 OPPO / ColorOS 系统渲染器；没有真实背景折射、色散或已测帧率承诺。</p><nav><a href="demo/material-lab.html">材料实验室</a><a href="demo/index.html">笔记演示</a><a href="docs/material-evidence.md">研究证据</a><a href="https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0">v1.0.0 历史研究包（非组件版）</a></nav></footer></main></body></html>
+  // 不再使用时调用 surface.destroy()
+&lt;/script&gt;</code></pre><p>从 main 下载源码，使用 HTTP(S) 静态服务器运行；建议集成时固定提交 SHA。</p><nav aria-label="技术文档"><a href="docs/architecture.md">实现原理</a><a href="top-actions/VALIDATION.md">验证与已知限制</a><a href="top-actions/tests.html">浏览器回归</a></nav></section>
+<section><h2>支持边界</h2><p>合成事件与确定步进不等于真实触屏、性能或无障碍验收。Safari/Firefox、输入法／文本选择、复杂坐标变换仍需验证；大量实例的持续动画循环尚未优化。不支持任意复杂轮廓或系统融合，深灰体验背景不是自适应夜间材质。</p></section>
+<section><h2>历史与版本</h2><p>当前实现位于 main 的 <code>top-actions/</code>，未发布 npm 包。v1.0.0 是历史研究包，不包含当前引擎；不存在 v1.1.0 Release。早期 Web Components、材料实验室与 Notes 研究不作为当前 API 并列展示。</p><nav aria-label="历史资料"><a href="docs/archive/README.md">历史档案目录</a><a href="https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0">v1.0.0 历史 Release</a></nav></section>
+</main>
+<footer>原创代码与文档依 <a href="LICENSE">项目许可</a> 使用。不分发厂商 APK、Smali、原始录屏／截图、字体或原厂图标。第三方名称仅用于研究归属。</footer>
+</body></html>

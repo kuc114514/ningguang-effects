@@ -2,9 +2,9 @@
 
 [独立演示](index.html) · **[通用 DOM / 柔灰体验](surface.html)** · [通用接入](SURFACE.md) · [浏览器回归](tests.html)
 
-新增 DOM 壳适配器与顶部 SVG 适配器共享 motion-math.js 动力学核心。通用体验页承载背景可切换白 / 参考灰 / 深灰；本透明演示及所有组件宿主仍透明。最新实测为数学 65 项、公开浏览器 117 项，均为合成回归而非硬件验收。
+DOM 壳适配器与顶部 SVG 适配器共享 `motion-math.js` 动力学核心，但保留各自渲染与交互。通用体验页使用柔灰承载背景；顶部演示及组件宿主保持透明。
 
-原创 Web 近似实现，不是系统组件，不承诺 1:1。本目录与私有校准入口使用同一份 `motion-math.js`、`top-actions.js`、`top-actions.css`；公开页面不包含私有对照背景。`demo-icons.js` 是专为公开演示绘制的通用圆、直线图标，**不是厂商原图标**。没有发布提取图标、APK、smali、录屏、截图或私有备份。
+原创 Web 近似实现，不是系统组件，不承诺 1:1。`demo-icons.js` 提供原创通用图标，不包含厂商图标。
 
 ## 最小接入
 
@@ -40,12 +40,12 @@ document.querySelector('#actions').addEventListener('querychange', e => console.
 
 ## 单位及实现边界
 
-实机读取为 1216×2640、560dpi，density=3.5；参考视频为 720×1564。因此挂载默认 `sourceDensity=3.5`、`sourcePxPerUnit=1216/720` 成对换算。录制时系统配置没有独立证明，不能把浏览器 DPR 直接当 Android density。跨设备应根据自己的源单位配置这两个参数。通用数学函数默认值不等于挂载组件默认值。
+默认参考标定使用 `sourceDensity=3.5`（参考像素/dp）、`sourcePxPerUnit=1216/720`（参考像素/适配器坐标单位），两者成对换算。它们不是浏览器 DPR，也不是通用设备参数；集成时应根据源坐标体系配置。通用数学函数默认值不等于挂载组件默认值。
 
 保留面积/长宽比按压曲线、jelly/candy 弹簧、rubber 平移、面积守恒双轴形变和菜单统一缩放。按钮按压当前目标约 0.887972678；菜单 profile maxScale 约 1.0810551454。
 
-未解决：平移松手速度完整注入、原矩阵/deadzone、子菜单 pivot、系统 smooth path、native 融合链及 GONE 后生命周期。形变释放速度仍有经验换算，结束阈值也并非系统全等价。SVG/CSS 无真实系统 metaball、折射/色散；颜色与模糊仍待视觉校准。此次只移除背景并公开独立演示，不新增系统类研究、不发布 Release。
+释放处理包含平移速度注入、deadzone 与取消/销毁清理，但不保证与系统实现等价。形变释放速度仍有经验换算，结束阈值、子菜单 pivot、smooth path 与 native 融合链未完整还原。SVG/CSS 无真实系统 metaball、折射/色散；颜色与模糊未通过逐像素视觉验收。
 
 ## 回归
 
-在本目录 `npm test` 运行数学测试（20 + 17 + 14 项）。浏览器入口运行既有 18 + 12 + 14 项与新增透明/事件 15 项。可在控制台查看 `testResults`。合成 PointerEvent、pointer capture 替代和确定步进不是硬件手势、真实性能或视觉 1:1 验收。隐私校准页不属于公开测试页面。
+在仓库根目录运行 `npm --prefix top-actions test`；浏览器打开 `top-actions/tests.html`，结果可通过 `testResults` 查看。合成事件与确定步进不是硬件手势、真实性能或视觉 1:1 验收。完整范围与已知限制见[验证说明](VALIDATION.md)。

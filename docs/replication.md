@@ -1,5 +1,7 @@
 # 独立复刻步骤与平台映射
 
+> 历史档案：本文对应早期组件或静态研究，不是当前 surface API。[档案目录](archive/README.md) · [当前项目](../README.md)
+
 **凝光视效详细复刻优先看 [专项手册](material-replication.md)**：完整可运行实验室、逐层合成、公式/参数、触点弹簧、配置复制、Android背景采样路径与降级。[对应原包与官方证据](material-evidence.md)用于确定可准确映射的边界。本页保留原有笔记业务演示与基础 Compose 接入。
 
 ## A. Web：本仓库可直接运行
@@ -19,7 +21,7 @@
 
 ## B. Android Compose：原创最小组件与实施路径
 
-`examples/StudyCard.kt` 是独立原创组件示例，不是反编译代码的翻译，也不是完整 APK 工程。它依赖 AndroidX Compose Foundation / Material3 / UI；本次未安装完整 Android SDK 构建，因此不得称为编译验收通过。
+`examples/StudyCard.kt` 是独立原创组件示例，不是反编译代码的翻译，也不是完整 APK 工程。它依赖 AndroidX Compose Foundation / Material3 / UI；尚未安装完整 Android SDK 构建，因此不得称为编译验收通过。
 
 1. Android Studio 新建 Empty Activity（Compose），选择你自己的包名和项目主题。此独立方案可按项目需要设最低版本，不必照搬原 APK 的 minSdk33。
 2. 保留模板的 Compose BOM 与编译插件版本，避免混搭；加入 `StudyCard.kt` 到相同包路径，调用 `StudyCard(title, summary, time, onClick={...})`。

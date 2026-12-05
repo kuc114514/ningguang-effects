@@ -1,19 +1,21 @@
 # 研究报告
 
-本页保留 Notes 基础设计研究；**当前第一重点为 [凝光详细复刻手册](material-replication.md)**，其依据集中在[凝光材料证据专项](material-evidence.md)。本轮已取得 ColorOS 17 官方页面对“凝光视效”的明确称谓，但尚未取得官方底层算法规范。下文“未验证官方设计规范”指像素/算法规范，而非否认已核实的术语与产品归属。
+> 历史档案：本文对应早期组件或静态研究，不是当前 surface API。[档案目录](archive/README.md) · [当前项目](../README.md)
+
+本页保留 Notes 基础设计研究；材料实现参考 [凝光详细复刻手册](material-replication.md)，其依据集中在[凝光材料证据专项](material-evidence.md)。已核实 ColorOS 17 官方页面对“凝光视效”的明确称谓，但尚未取得官方底层算法规范。下文“未验证官方设计规范”指像素/算法规范，而非否认已核实的术语与产品归属。
 
 ## 1. 方法与可信度
 
-研究对象是用户提供的一个 APK，不是系统镜像或跨版本组件规范。Manifest 包名、apktool.yml 版本信息、APK 摘要用于绑定样本；七个 DEX 的存在不表示全部类都已审计。
+研究对象是单个 Notes APK 样本，不是系统镜像或跨版本组件规范。Manifest 包名、apktool.yml 版本信息、APK 摘要用于绑定样本；七个 DEX 的存在不表示全部类都已审计。
 
 步骤：
-1. 只读核验原 APK，独立重新解码到新的研究临时目录，不改变已有原版或修改版项目。
+1. 以 SHA-256 绑定样本，使用 Apktool 独立解码后核对关键文件。
 2. 从 `activity_home.xml`、普通/搜索卡片、富文本条目读取布局属性，再解析 dimen、style、theme、color 引用。
 3. 区分应用布局与 `coui_*` 通用库定义；查看 Smali 是否构造/设置参数，记录方法与行区间。
 4. 用新解码结果逐字节复核关键文件；公开归纳和短定位，不发布完整反编译文件。
 5. 按抽取的参数独立编写 Web 实现，用明确标记的自选参数补全未知部分。
 
-分级：**S1** = 资源静态定义（高置信度确认“存在”，不保证被用）；**S2** = 业务布局引用或 Smali 设置调用（高置信度确认静态连接，运行效果未验证）；**R** = 真机运行验证（本次没有）；**D** = 演示自定（不是原版证据）。同一个数值的静态存在置信度可以很高，而实际屏幕效果置信度仍未知。
+分级：**S1** = 资源静态定义（高置信度确认“存在”，不保证被用）；**S2** = 业务布局引用或 Smali 设置调用（高置信度确认静态连接，运行效果未验证）；**R** = 真机运行验证（未验证）；**D** = 演示自定（不是原版证据）。同一个数值的静态存在置信度可以很高，而实际屏幕效果置信度仍未知。
 
 行号来自 Apktool 2.12.1 的格式化输出，重新解码版本不同可移动；应优先用文件名、符号和方法定位。基准是默认 `res/values` / `res/layout`；资源限定符、设备密度、字体比例、系统主题、运行时覆盖可改变结果。不是全面枚举所有横屏、折叠屏、平板、语言或 API 分支。
 
@@ -28,7 +30,7 @@
 | 搜索 | 首页工具栏 COUISearchBar；搜索覆盖层与独立搜索卡片；Smali 可定位历史按钮动画 | 当前浏览器纯文本即时过滤，无历史上传、语义检索 |
 | 菜单 | `menu_home_toolbar.xml` 搜索、选择、最近删除、设置；编辑菜单族另存资源 | 仅演示本地主题、说明；不声称完整复刻原菜单 |
 | 编辑 | `item_rich_note_text.xml` RichEditText；手机 Web 编辑相关 fragment 也存在 | 原生 textarea；不复用私有 richtext SDK、HTML 编辑资源 |
-| 多选/底栏 | HomeBottomNavigationLayout 包含隐藏的 COUIBottomFloatingEditToolbar | 本次不实现批量操作 |
+| 多选/底栏 | HomeBottomNavigationLayout 包含隐藏的 COUIBottomFloatingEditToolbar | 演示不实现批量操作 |
 
 `AINoteHomeActivity.smali:1298–1304` 把绑定对象里的 HomeRootLayout 交给 `setContentView`，提供业务主页面静态连接。`item_search_note_card` 在 DataBinderMapper 相关类中出现只能证明绑定注册，不能据此证明用户曾实际走过搜索结果路径。
 
