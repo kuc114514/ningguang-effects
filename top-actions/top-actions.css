@@ -1,0 +1,2 @@
+/* Host-level layout only. Core style is encapsulated in top-actions.js Shadow DOM. */
+.ng-actions{display:block;width:100%;max-width:720px;margin:auto;background:transparent;--search-background:transparent}

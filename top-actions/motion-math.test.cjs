@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),M=require('./motion-math.js');let count=0;
+function test(name,f){f();console.log('PASS',++count,name);}function near(a,b,e=1e-9){assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);}
+test('bounce/response conversion',()=>{const p=M.parameters(.2,.4);near(p.z,.8);near(p.k,(2*Math.PI/.4)**2);});
+test('zero response fallback',()=>near(M.parameters(0,0).w,2*Math.PI));
+test('invalid bounce rejected',()=>assert.throws(()=>M.parameters(1.1,.3)));
+for(const z of [.2,1,1.7])test('analytic partition invariance z='+z,()=>{let a=M.solve(.3,2,1,.2,20,z),b={x:.3,v:2};for(let i=0;i<20;i++)b=M.solve(b.x,b.v,1,.01,20,z);near(a.x,b.x);near(a.v,b.v);});
+test('both stop criteria required',()=>{const s=new M.Spring();s.x=.0005;s.v=.05;assert.equal(s.resting,false);s.v=.04;assert.equal(s.resting,true);s.step(0);assert.equal(s.x,0);});
+test('path endpoints and diagonal downward arc',()=>{const p=M.gravityPath({x:130,y:-158});assert.deepEqual(M.point(p,0),{x:130,y:-158});assert.deepEqual(M.point(p,1),{x:0,y:0});assert.ok(M.point(p,.5).y>-79);});
+test('vertical/horizontal paths no gravity',()=>{near(M.point(M.gravityPath({x:0,y:-100}),.5).x,0);near(M.point(M.gravityPath({x:100,y:0}),.5).y,0);});
+test('control T sorting and min gap',()=>{let [a,b]=M.controlT(.98,-1);near(a,.05);near(b,.95);[a,b]=M.controlT(.5,.5);near(b-a,.08);});
+test('tiny distance stable',()=>{assert.ok(Number.isFinite(M.point(M.gravityPath({x:0,y:0}),.5).x));});
+test('path overshoot not clamped',()=>assert.notEqual(M.point(M.gravityPath({x:100,y:-100}),1.1).x,0));
+test('three channels differ and settle',()=>{const m=new M.MenuMotion({x:130,y:-158});m.set(true);m.step(.08);assert.notEqual(m.t,m.scale);assert.notEqual(m.scale,m.alpha);m.step(3);assert.ok(m.resting);near(m.scale,1);});
+test('interrupt inherits position AND velocity',()=>{const m=new M.MenuMotion();m.set(true);m.step(.1);const before=m.channels.map(s=>[s.x,s.v]);m.set(false);assert.deepEqual(m.channels.map(s=>[s.x,s.v]),before);m.step(.03);const b=m.channels.map(s=>[s.x,s.v]);m.set(true);assert.deepEqual(m.channels.map(s=>[s.x,s.v]),b);m.step(3);assert.ok(m.resting);});
+test('reopen reset threshold',()=>{const m=new M.MenuMotion();m.channels[1].x=.7;m.channels[2].x=.1;m.set(true);assert.ok(m.channels.every(s=>s.x===0&&s.v===0));});
+test('area constrained over randomized vectors',()=>{for(let i=0;i<1000;i++){const s=M.areaScale(Math.sin(i)*800,Math.cos(i)*800,{maxScale:1.2,ratio:.55,maxDistance:130});near(s.x*s.y,1);assert.ok(s.x>0&&s.y>0);}});
+test('equal diagonals cancel directional area stretch',()=>{const s=M.areaScale(100,100,{maxScale:1.2,ratio:.55,maxDistance:130});near(s.x,1);near(s.y,1);});
+test('release units and clamp',()=>{near(M.releaseVelocity(600,120,.1,4),.5);near(M.releaseVelocity(-60000,120,.1,4),-4);near(M.releaseVelocity(600,0,.1,4),0);});
+test('release bounce baseline and velocity',()=>{near(M.releaseBounce(2,4,.25),.5);near(M.releaseBounce(0,4,.25),.25);});
+test('long background time remains finite and settled',()=>{const s=new M.Spring(0,.2,.4).to(1);s.step(600);near(s.x,1);near(s.v,0);});
+console.log(`${count} tests passed`);

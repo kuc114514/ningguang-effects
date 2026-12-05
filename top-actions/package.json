@@ -1,0 +1,1 @@
+{"private":true,"type":"commonjs","scripts":{"test":"node motion-math.test.cjs && node touch-tier.test.cjs && node press-rubber.test.cjs"}}
