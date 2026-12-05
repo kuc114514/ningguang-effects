@@ -57,13 +57,21 @@ JS驱动实际DOM交互断言通过：初始三条、新增弹层、保存并关
 - Compose仅提供独立组件和接入步骤，未进行Android工程编译。
 - 没有部署GitHub Pages；GitHub上的HTML入口是源文件，不是在线演示网址。
 
+## 名称与介绍精简（2026-12-05）
+
+- 公开仓库由 `kuc114514/coloros17-design-study` 更名为 [`kuc114514/ningguang-effects`](https://github.com/kuc114514/ningguang-effects)，保持 public。
+- 简介：凝光视效研究与复刻：实现指南、可调演示与证据分析。
+- README 标题改为“凝光视效”，以复刻手册、可调实验室和证据报告为主入口；技术正文、非官方与原创近似等边界保留，演示代码未改。
+- [v1.0.0 Release](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0) 保留；原 ZIP 文件名与 SHA256SUMS 不变，代表旧版本历史，不重新打包。
+- 工作目录与共享目录名称不变，避免破坏既有本地链接；仅更新公开仓库 remote，不操作原版私有仓库。
+
 ## 发布策略
 
 用户已授权创建全新公开仓库 `kuc114514/coloros17-design-study`。创建前目标API返回404，故新建独立仓库，不覆盖已有内容。仅发布本目录许可范围内原创报告与实现。公开状态、最终提交与文件清单通过GitHub API/远程Git核验，结果记录于发布完成后的说明。
 
 ### 已完成发布核验
 
-- 公开仓库：https://github.com/kuc114514/coloros17-design-study
+- 公开仓库（现名）：https://github.com/kuc114514/ningguang-effects
 - 首次发布提交：`ed4ed243d966d954be3090769992caf03a5509ff`。
 - GitHub API：`private=false`、`visibility=public`、默认分支 `main`、`has_pages=false`。
 - 远程 `refs/heads/main` 与首次本地提交一致；服务器工作树干净。

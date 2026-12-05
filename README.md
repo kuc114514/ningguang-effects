@@ -1,32 +1,30 @@
-# ColorOS 17 设计语言研究 · OPPO Notes 样本
+# 凝光视效
 
-> 非官方、单应用、静态证据研究。仓库名中的 ColorOS17 是研究主题，不代表已取得 ColorOS 17 的官方设计规范，也不能从应用版本号推断系统版本。基于用户授权持有的 Notes **17.10.50** APK；公开的只有研究结论、资源定位及独立原创演示。
+凝光视效研究与复刻：实现指南、可调演示与证据分析。
 
-## 阅读与体验
+> 非官方研究，基于 OPPO Notes **17.10.50** 的静态证据。演示为原创近似，不是系统渲染器，未实现真实背景折射或色散；应用版本不代表系统版本，实验参数不是官方规范。
 
-**优先入口：凝光视效的详细可执行复刻，而不只是原理描述。**
+## 从这里开始
 
-1. [凝光复刻手册：从零运行、逐层代码、公式、参数、Android 路径与验收](docs/material-replication.md)
-2. [原创可调材料实验室](demo/material-lab.html)：背景模糊/饱和、透明叠色、光场、边缘、内外阴影、触控弹簧独立开关；配置 JSON 可复制与导入。无真实背景折射或色散。
-3. [凝光证据专项：官方术语、Smali 调用链、系统不可见边界](docs/material-evidence.md)
+1. **[详细复刻手册](docs/material-replication.md)**：运行步骤、逐层代码、公式、参数与 Android 实现路径。
+2. **[可调实验室](demo/material-lab.html)**：独立调节模糊、叠色、光场、边缘、阴影与触控弹簧，支持配置导入导出。
+3. [凝光证据报告](docs/material-evidence.md)：官方术语、调用链与系统不可见边界。
 
-下载后打开 `demo/material-lab.html`，或本地 HTTP 访问 `/demo/material-lab.html`。GitHub HTML 链接是源码，尚未部署 Pages。实验全部原创近似，参数不是官方 shader。原有笔记演示保持不变。
-
-- [研究报告：范围、方法、组件、暗色、字体与局限](docs/research.md)
-- [设计 token 与证据分级](docs/tokens.md)
-- [Web / Android Compose 复刻指南](docs/replication.md)
-- [验证及发布记录](docs/verification.md)
-- [独立 Web 演示源文件](demo/index.html)：仓库文件链接不是在线网站，本项目未部署 GitHub Pages。
-
-下载仓库后，直接用浏览器打开 `demo/index.html`；也可在仓库根目录执行：
+[下载 v1.0.0](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0) 后打开 `demo/material-lab.html`，或在仓库根目录运行：
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
-# 浏览器访问 http://127.0.0.1:8080/demo/
+# 浏览器访问 http://127.0.0.1:8080/demo/material-lab.html
 python3 tools/check.py
 ```
 
-演示不依赖 npm、CDN、远程字体、后端或记忆服务。三个原创示例仅为虚构内容。支持笔记列表、新增、编辑、搜索、收藏过滤、菜单、删除确认、明暗切换和本地持久化。保存仅使用当前浏览器的 localStorage；不可用时回退到本次页面内存并提示。**没有联网同步、AI、富文本、手写、云备份或原系统集成。** 文件方式的存储行为因浏览器而异；建议 HTTP 本地运行。复制整个 `demo/` 后断网仍可打开，不宣称具备网站首次加载后的 Service Worker 离线缓存。
+无需 npm 或联网依赖。GitHub 上的 HTML 链接是源码，尚未部署在线演示。
+
+### 旧设计研究与笔记演示
+
+[研究报告](docs/research.md) · [设计 token](docs/tokens.md) · [Web / Compose 指南](docs/replication.md) · [笔记演示](demo/index.html) · [验证与发布记录](docs/verification.md)
+
+笔记演示支持新增、编辑、搜索、收藏、删除和明暗切换；仅使用浏览器 localStorage，失败时回退到页面内存。无联网同步、AI、富文本、手写、云备份或系统集成。建议本地 HTTP 运行；不提供 Service Worker 离线缓存。
 
 ## 最重要的发现
 
