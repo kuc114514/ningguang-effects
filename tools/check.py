@@ -28,15 +28,18 @@ class Page(HTMLParser):
             if key in a:
                 value=a[key]
                 if ':' in value or value.startswith('//'): issues.append('Nonlocal demo resource')
-                elif not (ROOT/'demo'/value).exists(): issues.append('Missing demo resource '+value)
-page=Page();page.feed((ROOT/'demo/index.html').read_text())
-if len(page.ids)!=len(set(page.ids)): issues.append('Duplicate element IDs')
-js=(ROOT/'demo/app.js').read_text()
-for ident in re.findall(r"\$\('([^']+)'\)",js):
-    if ident not in page.ids: issues.append('Unknown DOM ID '+ident)
-for forbidden in [r'\bfetch\s*\(',r'XMLHttpRequest',r'WebSocket',r'innerHTML\s*=']:
-    if re.search(forbidden,js): issues.append('Network/HTML injection primitive: '+forbidden)
-print(f'Checked {len(files)} text files; {len(page.ids)} unique HTML IDs')
+                elif not (ROOT/'demo'/value.split('#')[0]).exists(): issues.append('Missing demo resource '+value)
+total_ids=0
+for html, script in [('index.html','app.js'), ('material-lab.html','lab.js')]:
+    page=Page();page.feed((ROOT/'demo'/html).read_text())
+    total_ids+=len(page.ids)
+    if len(page.ids)!=len(set(page.ids)): issues.append('Duplicate element IDs: '+html)
+    js=(ROOT/'demo'/script).read_text()
+    for ident in re.findall(r"\$\('([^']+)'\)",js):
+        if ident not in page.ids: issues.append('Unknown DOM ID '+ident)
+    for forbidden in [r'\bfetch\s*\(',r'XMLHttpRequest',r'WebSocket',r'innerHTML\s*=',r'\beval\s*\(']:
+        if re.search(forbidden,js): issues.append('Network/HTML injection primitive: '+script+' '+forbidden)
+print(f'Checked {len(files)} text files; {total_ids} static HTML IDs across both demos')
 if issues:
     print('\n'.join(issues)); raise SystemExit(1)
 print('PASS: file allowlist, credential patterns, relative links, demo assets, IDs, no network primitives')

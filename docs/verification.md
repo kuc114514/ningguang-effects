@@ -14,6 +14,32 @@
 
 人工检查：仅原创文本/代码，未收录APK/DEX/Smali完整文件、厂商XML、字体、图标、图片、商标资源、服务器路径、个人笔记或密钥。源码中的示例内容为原创虚构。使用最小符号定位与事实数值，不将厂家代码重新标记MIT。
 
+## 凝光专项修订（2026-12-05）
+
+交付中心调整为 [详细可执行复刻手册](material-replication.md)，新增 [凝光证据专项](material-evidence.md) 与 `demo/material-lab.html / lab.css / lab.js`；README首要入口、tokens与replication相互链接。原笔记三文件未改。
+
+### 来源补核
+
+- 当日官方入口跳到 ColorOS17 产品页；真实页面及第一方 bundle 明确包含“凝光视效，自然通透”。记录查阅日期，不虚构发布日期；页面具体 URL 见专项。
+- 只读原 APK 摘要仍匹配 README；使用既有独立七DEX复解码，不使用 test-project。
+- 本轮逐字节比较独立复解码与原目录中的五个新增关键类：SpotLightShader、MaterialEffectManager、COUIMaterialEffect、COUICausticShadowEffect、创建菜单 BackdropBlurView，全部一致。
+- 发现 Spotlight 的镜面强度/光泽度 setter 实际空实现，故未将方法名包装成镜面算法；记录系统材质接口不可见及折射/色散未证实。
+
+### 新实验室验证
+
+- `python3 tools/check.py` 扩展覆盖两套演示：16个文本文件、55个静态HTML ID，全部通过。动态生成的slider/layer ID另在浏览器核查。
+- `node --check demo/lab.js` 与旧 `demo/app.js` 均通过。
+- Android内置浏览器实际加载共享目录页面，412×915 CSS视口截图确认彩色背景下局部模糊、前景锐利、光场、环状亮边与投影可见；无横向溢出。
+- 实际DOM断言17项通过：12滑条、7图层、全部关闭、blur=31px即时生效、配置导出、重置后导入恢复、null/HTML/越界三类拒绝、四种背景切换、运动开关、高可读模式、无img注入、无横向溢出。
+- 弹簧最初用等待真实requestAnimationFrame的测试未通过；诊断发现工具环境 `document.hidden=true`，浏览器后台节流。改为同一浏览器内确定性frame步进，验证按压缩小和松手回正通过。**这不是实时动画帧率验收**，不掩盖初次测试限制。
+- 深色/高可读状态切换与计算样式通过；未把所有背景与主题的自动断言当作逐像素截图比对。
+- 安全检查覆盖新增文件白名单、常见凭证、链接、资源、危险DOM/网络原语；公开目录不含原 APK、厂商 shader/smali/xml、字体图标或私有分析临时文件。原创示例明确不实现折射/色散。
+
+### 仍未完成
+
+原版真机/系统合成器验证、Android编译、跨浏览器完整矩阵、低端GPU帧性能、TalkBack、200%字号与forced-colors实际设备验收。手册给出复验方法，不将这些未测项目写成通过。
+
+
 ## 实际浏览器验证
 
 在 Minis 的 Android 内置浏览器中加载本地 `demo/index.html`，初始视口412×915；实际截图确认浅色首页。后续窗口实际约347px宽，截图确认深色；视口工具设置值与实际报告存在差异，因此只记录实际观察，不宣称完成指定全设备矩阵。
