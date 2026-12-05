@@ -34,3 +34,13 @@ JS驱动实际DOM交互断言通过：初始三条、新增弹层、保存并关
 ## 发布策略
 
 用户已授权创建全新公开仓库 `kuc114514/coloros17-design-study`。创建前目标API返回404，故新建独立仓库，不覆盖已有内容。仅发布本目录许可范围内原创报告与实现。公开状态、最终提交与文件清单通过GitHub API/远程Git核验，结果记录于发布完成后的说明。
+
+### 已完成发布核验
+
+- 公开仓库：https://github.com/kuc114514/coloros17-design-study
+- 首次发布提交：`ed4ed243d966d954be3090769992caf03a5509ff`。
+- GitHub API：`private=false`、`visibility=public`、默认分支 `main`、`has_pages=false`。
+- 远程 `refs/heads/main` 与首次本地提交一致；服务器工作树干净。
+- 匿名请求 raw README 返回 HTTP 200，内容与本地字节一致。
+- 首次发布共11个文本文件，仅README、LICENSE、docs、demo、examples、tools；此后仅追加本发布记录。
+- 原版仓库核验后仍 `private=true`、`backup/initial`，`pushed_at` 与发布前保持 `2026-12-05T07:44:40Z`。未操作删除权限，也未尝试提权。
