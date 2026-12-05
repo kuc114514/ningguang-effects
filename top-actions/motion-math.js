@@ -47,6 +47,12 @@ function areaScale(dx,dy,{maxScale,ratio,maxDistance}){
  const log=Math.log(sx)*x/sum-Math.log(sy)*y/sum;return {x:Math.exp(log),y:Math.exp(-log)};
 }
 function releaseVelocity(velocity,totalDistance,scaleDelta,maxVelocity){return totalDistance>0?clamp(velocity/totalDistance*Math.abs(scaleDelta),-maxVelocity,maxVelocity):0;}
+function rubberRelease(velocity,translation,profile,sourcePxPerUnit){
+ // Clamp in original physical-pixel space BEFORE converting the output velocity.
+ const v=releaseVelocity(velocity*.0003*sourcePxPerUnit,profile.totalDistance*sourcePxPerUnit,translation*sourcePxPerUnit,profile.maxVelocity);
+ return {velocity:v/sourcePxPerUnit,bounce:releaseBounce(v,profile.maxVelocity,profile.bounce)};
+}
+function inDeadZone(dx,dy,threshold){return Math.abs(dx)<threshold&&Math.abs(dy)<threshold;}
 function releaseBounce(v,maxVelocity,base,gain=1){return Math.min(1,Math.max(maxVelocity>0?Math.min(Math.abs(v)/maxVelocity,1)*gain:0,Math.abs(clamp(base*gain,-1,1))));}
 // APK Olivelink singleton values. Density is Android source density, NOT browser DPR.
 const touchTier=Object.freeze({stretchDp:28,rubberRatio:.05,deformDp:150,deformRatio:.55,dragBounce:.15,dragResponse:.15,bounce:.65,response:.42,largeBounce:.65,largeResponse:.45,maxVelocity:1000,smallDp:56,largeDp:100,bezier:[.5502645373344421,.8915343880653381,.18783068656921387],areaEnabled:true});
@@ -81,8 +87,11 @@ function pressProfile(widthPx,heightPx,density){
 function sourceTouchProfile(width,height,{sourcePxPerUnit=1,sourceDensity=2.05}={}){
  if(!(sourcePxPerUnit>0&&sourceDensity>0))throw RangeError('positive source unit and density required');
  const release=handUpArea(width*sourcePxPerUnit,height*sourcePxPerUnit,sourceDensity);
- return {maxScale:scaleWithK(width*sourcePxPerUnit,height*sourcePxPerUnit),ratio:touchTier.deformRatio,maxDistance:touchTier.deformDp*sourceDensity/sourcePxPerUnit,totalDistance:Math.max(1,touchTier.stretchDp*sourceDensity)/sourcePxPerUnit,maxVelocity:touchTier.maxVelocity,bounce:release.bounce,response:release.response,dragBounce:touchTier.dragBounce,dragResponse:touchTier.dragResponse,minVisible:.0005,areaMix:release.mix,rubberRatio:touchTier.rubberRatio,rubberDistance:roundEven(touchTier.stretchDp*sourceDensity)/sourcePxPerUnit,rubberMinVisible:.5/sourcePxPerUnit};
+ return {maxScale:scaleWithK(width*sourcePxPerUnit,height*sourcePxPerUnit),ratio:touchTier.deformRatio,maxDistance:touchTier.deformDp*sourceDensity/sourcePxPerUnit,totalDistance:Math.max(1,touchTier.stretchDp*sourceDensity)/sourcePxPerUnit,maxVelocity:touchTier.maxVelocity,bounce:release.bounce,response:release.response,dragBounce:touchTier.dragBounce,dragResponse:touchTier.dragResponse,minVisible:.0005,areaMix:release.mix,rubberRatio:touchTier.rubberRatio,rubberDistance:roundEven(touchTier.stretchDp*sourceDensity)/sourcePxPerUnit,rubberMinVisible:.5/sourcePxPerUnit,deadZone:5/sourcePxPerUnit};
 }
-const api={clamp,parameters,solve,Spring,controlT,gravityPath,point,MenuMotion,menuParams,rubber,areaScale,releaseVelocity,releaseBounce,touchTier,cubicArea,handUpArea,scaleWithK,sourceTouchProfile,roundEven,pressProfile};
+// Shared dynamics for both specialized adapters and arbitrary wrapped DOM surfaces.
+function stepTranslation(body,profile,down,dt){for(const axis of ['x','y']){const p=parameters(down?profile.dragBounce:(body['bounce'+axis]??profile.bounce),down?profile.dragResponse:profile.response),next=solve(body[axis],body['v'+axis],body['t'+axis],dt,p.w,p.z),threshold=profile.rubberMinVisible*.75;body[axis]=next.x;body['v'+axis]=next.v;if(Math.abs(next.x-body['t'+axis])<threshold&&Math.abs(next.v)<threshold*62.5){body[axis]=body['t'+axis];body['v'+axis]=0;}}}
+function releaseMotion(body,pair,profile,velocity,unit){for(const axis of ['x','y']){const v=velocity[axis]||0,r=rubberRelease(v,body[axis],profile,unit);body['v'+axis]=r.velocity;body['bounce'+axis]=r.bounce;const s=pair[axis];s.v=releaseVelocity(v*.0003,profile.totalDistance,s.x-1,profile.maxVelocity);s.to(1,releaseBounce(s.v,profile.maxVelocity,profile.bounce),profile.response);}body.tx=body.ty=0;}
+const api={stepTranslation,releaseMotion,clamp,parameters,solve,Spring,controlT,gravityPath,point,MenuMotion,menuParams,rubber,areaScale,releaseVelocity,rubberRelease,inDeadZone,releaseBounce,touchTier,cubicArea,handUpArea,scaleWithK,sourceTouchProfile,roundEven,pressProfile};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else g.NingguangMotionMath=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>透明独立效果 · 凝光视效</title><link rel="stylesheet" href="top-actions.css"><style>html,body{margin:0;background:transparent;color:#191b19;font:15px system-ui,sans-serif}nav,output{display:block;padding:16px;max-width:600px;margin:auto}nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}a{color:inherit}button{font:inherit;padding:6px 12px}.ng-actions{max-width:600px}output{min-height:1.5em}</style></head>
-<body><div id="actions" class="ng-actions" aria-label="透明独立效果演示"></div><nav><button id="reset" type="button">复位</button><a href="tests.html">运行回归</a><a href="REUSE.md">接入与边界</a><a href="../">首页</a></nav><output id="events" aria-live="polite"></output>
-<script src="motion-math.js"></script><script src="top-actions.js"></script><script src="demo-icons.js"></script><script>
+<body><div id="actions" class="ng-actions" aria-label="透明独立效果演示"></div><nav><button id="reset" type="button">复位</button><a href="surface.html">通用容器 / 柔灰背景体验</a><a href="tests.html">运行回归</a><a href="REUSE.md">接入与边界</a><a href="../">首页</a></nav><output id="events" aria-live="polite"></output>
+<script src="motion-math.js"></script><script src="top-actions.js"></script><script src="surface-engine.js"></script><script src="demo-icons.js"></script><script>
 window.demo=NingguangTopActions.mount('#actions',{aspectRatio:'720/560',icons:TopActionDemoIcons,items:['选择','最近删除','设置']});
 document.querySelector('#reset').onclick=()=>{demo.reset();document.querySelector('#events').textContent='';};
 document.querySelector('#actions').addEventListener('select',e=>document.querySelector('#events').textContent='select: '+e.detail.label);

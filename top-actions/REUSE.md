@@ -1,6 +1,8 @@
 # 透明独立效果：接入与边界
 
-[独立演示](index.html) · [浏览器回归](tests.html)
+[独立演示](index.html) · **[通用 DOM / 柔灰体验](surface.html)** · [通用接入](SURFACE.md) · [浏览器回归](tests.html)
+
+新增 DOM 壳适配器与顶部 SVG 适配器共享 motion-math.js 动力学核心。通用体验页承载背景可切换白 / 参考灰 / 深灰；本透明演示及所有组件宿主仍透明。最新实测为数学 65 项、公开浏览器 117 项，均为合成回归而非硬件验收。
 
 原创 Web 近似实现，不是系统组件，不承诺 1:1。本目录与私有校准入口使用同一份 `motion-math.js`、`top-actions.js`、`top-actions.css`；公开页面不包含私有对照背景。`demo-icons.js` 是专为公开演示绘制的通用圆、直线图标，**不是厂商原图标**。没有发布提取图标、APK、smali、录屏、截图或私有备份。
 

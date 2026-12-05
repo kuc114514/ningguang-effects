@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),M=require('./motion-math.js');let n=0;function ok(b){assert.ok(b);n++}const u=1216/720,p=M.sourceTouchProfile(82,82,{sourcePxPerUnit:u,sourceDensity:3.5});
+ok(p.deadZone===5/u);ok(M.inDeadZone(4.9/u,-4.9/u,p.deadZone));ok(!M.inDeadZone(5/u,0,p.deadZone));ok(!M.inDeadZone(0,-5/u,p.deadZone));
+const r=M.rubberRelease(1000,10,p,u);ok(Math.abs(r.velocity-(1000*.0003/p.totalDistance*10))<1e-12);ok(r.bounce===.65);ok(M.rubberRelease(-1000,10,p,u).velocity===-r.velocity);ok(M.rubberRelease(1000,0,p,u).velocity===0);ok(M.rubberRelease(0,10,p,u).velocity===0);ok(M.rubberRelease(1e12,10,p,u).velocity===1000/u);ok(M.rubberRelease(1e12,10,p,u).bounce===1);
+const s=new M.Spring(.1,0,.42,p.rubberMinVisible);s.to(0);ok(s.resting);s.v=100;ok(!s.resting);s.v=0;s.step(0);ok(s.x===0&&s.v===0);console.log(n+' lifecycle math assertions passed');
