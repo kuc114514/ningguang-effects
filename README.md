@@ -1,6 +1,25 @@
 # 凝光视效
 
-凝光视效研究与复刻：实现指南、可调演示与证据分析。
+凝光视效研究与原创 Web Components：无框架依赖的胶囊导航、弹出菜单、弹簧滑块。
+
+[English](README.en.md) · **[在线可玩](https://kuc114514.github.io/ningguang-effects/)** · [下载 v1.1.0](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.1.0) · [完整 API](docs/components.md)
+
+## 最快接入
+
+复制 `src/` 到静态站点，通过 HTTP(S) 加载：
+
+```html
+<script type="module" src="./src/index.js"></script>
+<ng-slider label="音量" value="42"></ng-slider>
+<ng-menu label="新建" items='[{"value":"note","label":"笔记"}]'></ng-menu>
+<ng-capsule label="分类" items='[{"value":"a","label":"日常"},{"value":"b","label":"灵感"}]'></ng-capsule>
+```
+
+`ng-input` / `ng-change` / `ng-select` 事件通过 `event.detail.value` 读取值。Shadow DOM 隔离样式；支持 theme、opaque、disabled、motion，以及系统减少动态。组件不联网/采集数据，无 CDN。ESM 不支持直接 file://；仓库根目录启动下方静态服务器，访问 `/` 看首页、`/tests/` 跑无需安装的浏览器测试。npm 不正式发布，package.json 的 private 标志防止误发；`npm pack` 可私下分发。
+
+[属性/方法/事件、参数单位、生命周期](docs/components.md) · [实际测试和明确限制](docs/component-verification.md)
+
+组件不是表单关联元素；菜单需避免祖先裁切。实测限 Android Minis WebView；未完成 Safari/Firefox/屏幕阅读器/硬件连续拖动/性能验收。
 
 > 非官方研究，基于 OPPO Notes **17.10.50** 的静态证据。演示为原创近似，不是系统渲染器，未实现真实背景折射或色散；应用版本不代表系统版本，实验参数不是官方规范。
 
@@ -18,7 +37,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 python3 tools/check.py
 ```
 
-无需 npm 或联网依赖。GitHub 上的 HTML 链接是源码，尚未部署在线演示。
+无需 npm 或联网运行时依赖。GitHub 文件页展示源码；[GitHub Pages](https://kuc114514.github.io/ningguang-effects/) 提供在线交互演示。旧 v1.0.0 保持不变。
 
 ### 旧设计研究与笔记演示
 

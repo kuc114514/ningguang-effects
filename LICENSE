@@ -1,7 +1,8 @@
 Scope of license
 ================
-The following MIT permission applies ONLY to original code in demo/, tools/ and
-examples/, and original prose in this repository. Factual identifiers and brief
+The following MIT permission applies ONLY to original code in src/, site/,
+tests/, demo/, tools/, examples/, root index.html and project configuration,
+and original prose in this repository. Factual identifiers and brief
 references to third-party materials are for research attribution; no ownership
 or license to vendor software, APKs, decompiled code, fonts, artwork, trademarks
 or other third-party works is granted. Those materials are not distributed here.

@@ -4,9 +4,9 @@ from pathlib import Path
 import re
 from html.parser import HTMLParser
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {'.md', '.html', '.css', '.js', '.py', '.kt'}
+ALLOWED = {'.md', '.html', '.css', '.js', '.py', '.kt', '.json', '.mjs', '.yml'}
 issues = []
-files = [p for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.parts]
+files = [p for p in ROOT.rglob('*') if p.is_file() and not {'.git', 'node_modules', '_site', 'dist'}.intersection(p.relative_to(ROOT).parts)]
 for p in files:
     rel = p.relative_to(ROOT)
     if p.name not in {'LICENSE', '.gitignore'} and p.suffix not in ALLOWED:
