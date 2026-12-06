@@ -11,6 +11,7 @@
 <body>
 <header><strong>凝光视效 / main · 实验性源码</strong><nav aria-label="项目"><a href="https://github.com/kuc114514/ningguang-effects">GitHub 源码</a><a href="README.en.md" lang="en">English</a></nav></header>
 <main>
+<section class="card"><h2>最新：已确认 v2 · 视觉模拟试用</h2><p>按钮 blur 4.2、菜单 blur 10 CSS px；阴影更淡、细边更亮。全内联原创 HTML 原字节发布，不是 native 等效。已有性能优化，真机长时 FPS 与完整连颈尚未验收。</p><a class="primary" href="top-actions/confirmed-v2.html?menuColorStage=sdr-light">打开已确认 v2</a> · <a href="top-actions/CONFIRMED-V2.md">本版复刻说明与边界</a></section>
 <section class="intro"><p class="label">SURFACE / MATERIAL / TOUCH MOTION</p><h1>材质与触摸动效，<br>从一个 surface 开始。</h1><p class="lede">通用 DOM 表面引擎与搜索／更多 SVG 适配器，共享动力学核心。按钮、卡片、输入容器保留原有 DOM 与业务交互；无框架、无 CDN。</p><nav aria-label="快速体验"><a class="primary" href="top-actions/surface.html">体验通用 Surface</a><a href="top-actions/">体验搜索／更多</a></nav><p class="note">非官方原创近似。不是系统渲染器，不承诺视觉 1:1、真实折射或已验收帧率。</p></section>
 <section aria-labelledby="start"><h2 id="start">接入与文档</h2><div class="grid"><article class="card"><h3>通用 DOM 引擎</h3><p>圆角矩形、胶囊与椭圆；半透明／不透明材质，按压、拖动与回弹。</p><a href="top-actions/SURFACE.md">Surface API 与配置 →</a></article><article class="card"><h3>顶部操作适配器</h3><p>透明搜索／更多按钮、搜索展开与菜单。使用独立 SVG 渲染，共享运动模型。</p><a href="top-actions/REUSE.md">Top-actions API 与事件 →</a></article></div>
 <pre><code>&lt;div id="surface" style="width:160px"&gt;
@@ -24,7 +25,7 @@
   });
   // 不再使用时调用 surface.destroy()
 &lt;/script&gt;</code></pre><p>从 main 下载源码，使用 HTTP(S) 静态服务器运行；建议集成时固定提交 SHA。</p><nav aria-label="技术文档"><a href="docs/architecture.md">实现原理</a><a href="top-actions/VALIDATION.md">验证与已知限制</a><a href="top-actions/tests.html">浏览器回归</a></nav></section>
-<section><h2>支持边界</h2><p>合成事件与确定步进不等于真实触屏、性能或无障碍验收。Safari/Firefox、输入法／文本选择、复杂坐标变换仍需验证；大量实例的持续动画循环尚未优化。不支持任意复杂轮廓或系统融合，深灰体验背景不是自适应夜间材质。</p></section>
+<section><h2>支持边界</h2><p>合成事件与确定步进不等于真实触屏、性能或无障碍验收。Safari/Firefox、输入法／文本选择、复杂坐标变换仍需验证；已有空闲调度等性能优化，但真机长时 FPS 与完整连颈尚未验收。不支持任意复杂轮廓或系统融合，深灰体验背景不是自适应夜间材质。</p></section>
 <section><h2>历史与版本</h2><p>当前实现位于 main 的 <code>top-actions/</code>，未发布 npm 包。v1.0.0 是历史研究包，不包含当前引擎；不存在 v1.1.0 Release。早期 Web Components、材料实验室与 Notes 研究不作为当前 API 并列展示。</p><nav aria-label="历史资料"><a href="docs/archive/README.md">历史档案目录</a><a href="https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0">v1.0.0 历史 Release</a></nav></section>
 </main>
 <footer>原创代码与文档依 <a href="LICENSE">项目许可</a> 使用。不分发厂商 APK、Smali、原始录屏／截图、字体或原厂图标。第三方名称仅用于研究归属。</footer>

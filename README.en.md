@@ -1,5 +1,11 @@
 # Ningguang Effects
 
+## Latest: confirmed v2 visual simulation preview
+
+**[Open confirmed v2 (SDR light)](https://kuc114514.github.io/ningguang-effects/top-actions/confirmed-v2.html?menuColorStage=sdr-light)** · [Version notes and verification limits](top-actions/CONFIRMED-V2.md)
+
+Byte-frozen, original, fully inline HTML: button blur 4.2 and menu blur 10 CSS px, lighter shadows and brighter thin rims. Not native-equivalent. Performance optimizations exist, but sustained on-device FPS and complete neck-connection behavior have not passed acceptance. Both legacy demo entry URLs redirect here. The modular APIs below remain independent experiments, not the integration contract of this standalone file.
+
 Original, framework-free Web material and touch-motion experiments. The current DOM surface engine and SVG search/menu adapter share a motion core. Not official OPPO / ColorOS components, not the system renderer, and not physical refraction or dispersion. No CDN or runtime dependencies.
 
 [中文](README.md) · **[Surface demo](https://kuc114514.github.io/ningguang-effects/top-actions/surface.html)** · [Search/menu demo](https://kuc114514.github.io/ningguang-effects/top-actions/) · [main source ZIP](https://github.com/kuc114514/ningguang-effects/archive/refs/heads/main.zip)
@@ -47,7 +53,7 @@ The detailed documentation is in Chinese:
 
 The [v1.0.0 Release](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0) is a historical research package and does not contain the current engine. There is no v1.1.0 Release. Earlier Web Components and research demos are documented separately in the archive.
 
-Supported DOM shapes are rounded rectangles, pills and ellipses, not arbitrary complex paths. CSS/SVG materials do not reproduce system fusion or optical refraction; the dark-gray demo background is not an adaptive dark material. Synthetic events and deterministic stepping do not certify hardware gestures, performance, accessibility or visual equivalence. Safari/Firefox, IME/text selection and complex coordinate transforms remain unverified. Continuous animation loops have not been optimized for large idle instance counts.
+Supported DOM shapes are rounded rectangles, pills and ellipses, not arbitrary complex paths. CSS/SVG materials do not reproduce system fusion or optical refraction; the dark-gray demo background is not an adaptive dark material. Synthetic events and deterministic stepping do not certify hardware gestures, performance, accessibility or visual equivalence. Safari/Firefox, IME/text selection and complex coordinate transforms remain unverified. Idle scheduling optimizations exist, but sustained on-device FPS and complete neck-connection behavior remain unaccepted.
 
 ## License
 
