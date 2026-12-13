@@ -1,0 +1,35 @@
+{
+  "share-isolation-test.js": {
+    "ok": true,
+    "tool": "minis-browser-use",
+    "action": "execute_js",
+    "data": {
+      "text": "  hidden: true\n  kind: synthetic events and controlled advance only\n  tests: [{\"name\":\"share press activates own light\",\"pass\":true},{\"name\":\"left positions and scales fixed during share press\",\"pass\":true,\"data\":[{\"rect\":{\"x\":18.883930206298828,\"y\":118.96875762939453,\"width\":46.91964340209961,\"height\":46.91964340209961,\"top\":118.96875762939453,\"right\":65.80357360839844,\"bottom\":165.88840103149414,\"left\":18.883930206298828},\"transforms\":[\"matrix(0.572207, 0, 0, 0.572207, 18.8883, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 18.8883, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 18.8883, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 18.8883, 7.3715)\"]},{\"rect\":{\"x\":78.96875,\"y\":118.96875762939453,\"width\":46.91964340209961,\"height\":46.91964340209961,\"top\":118.96875762939453,\"right\":125.88839340209961,\"bottom\":165.88840103149414,\"left\":78.96875},\"transforms\":[\"matrix(0.572207, 0, 0, 0.572207, 78.9701, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 78.9701, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 78.9701, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 78.9701, 7.3715)\"]}]},{\"name\":\"left positions and scales fixed during share drag\",\"pass\":true,\"data\":[{\"rect\":{\"x\":18.883930206298828,\"y\":118.96875762939453,\"width\":46.91964340209961,\"height\":46.91964340209961,\"top\":118.96875762939453,\"right\":65.80357360839844,\"bottom\":165.88840103149414,\"left\":18.883930206298828},\"transforms\":[\"matrix(0.572207, 0, 0, 0.572207, 18.8883, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 18.8883, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 18.8883, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 18.8883, 7.3715)\"]},{\"rect\":{\"x\":78.96875,\"y\":118.96875762939453,\"width\":46.91964340209961,\"height\":46.91964340209961,\"top\":118.96875762939453,\"right\":125.88839340209961,\"bottom\":165.88840103149414,\"left\":78.96875},\"transforms\":[\"matrix(0.572207, 0, 0, 0.572207, 78.9701, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 78.9701, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 78.9701, 7.3715)\",\"matrix(0.572207, 0, 0, 0.572207, 78.9701, 7.3715)\"]}]},{\"name\":\"left positions and scales fixed after release\",\"pass\":true},{\"name\":\"share light returns zero\",\"pass\":true},{\"name\":\"share click is local and does not open search\",\"pass\":true},{\"name\":\"left unchanged after share click\",\"pass\":true},{\"name\":\"back click independent\",\"pass\":true},{\"name\":\"contents click independent\",\"pass\":true},{\"name\":\"no errors\",\"pass\":true}]\n  tab_id: 2",
+      "success": true,
+      "page_url": "top-actions/confirmed-v4.html?menuColorStage=sdr-light"
+    },
+    "timestamp": "2026-12-13T12:11:20+08:00"
+  },
+  "regression.browser.js": {
+    "ok": true,
+    "tool": "minis-browser-use",
+    "action": "execute_js",
+    "data": {
+      "text": "  kind: synthetic DOM and controlled advance, not native or natural FPS\n  hidden: true\n  tests: [{\"name\":\"search opens\",\"pass\":true},{\"name\":\"query callback\",\"pass\":true},{\"name\":\"typing updates transition hint\",\"pass\":true},{\"name\":\"close keeps last hint\",\"pass\":true},{\"name\":\"close clears input\",\"pass\":true},{\"name\":\"closing can reopen immediately\",\"pass\":true},{\"name\":\"reverse settles open\",\"pass\":true},{\"name\":\"20 rapid reversals settle\",\"pass\":true},{\"name\":\"open search removed from tab order\",\"pass\":true},{\"name\":\"synthetic press activates light\",\"pass\":true},{\"name\":\"Escape cancels light ownership\",\"pass\":true},{\"name\":\"Escape cancels gesture\",\"pass\":true},{\"name\":\"cancel light reaches zero controlled\",\"pass\":true},{\"name\":\"pointercancel does not open\",\"pass\":true},{\"name\":\"lostcapture cancels\",\"pass\":true},{\"name\":\"blur clears light\",\"pass\":true},{\"name\":\"pagehide cancels gesture\",\"pass\":true},{\"name\":\"menu opens\",\"pass\":true},{\"name\":\"menu selects\",\"pass\":true},{\"name\":\"material constants preserved\",\"pass\":true},{\"name\":\"no runtime errors\",\"pass\":true,\"detail\":{\"errors\":[],\"console\":[]}}]\n  passed: 21\n  total: 21\n  tab_id: 2",
+      "success": true,
+      "page_url": "top-actions/confirmed-v4.html?menuColorStage=sdr-light"
+    },
+    "timestamp": "2026-12-13T12:11:22+08:00"
+  },
+  "save-drag-tests.js": {
+    "ok": true,
+    "tool": "minis-browser-use",
+    "action": "execute_js",
+    "data": {
+      "text": "  kind: synthetic pointer move + controlled spring; not real pointer capture/natural frames\n  hidden: true\n  tests: [{\"name\":\"actual hit target is save or its child\",\"pass\":true},{\"name\":\"native drag suppression only on button\",\"pass\":true},{\"name\":\"drag acquires and changes geometry\",\"pass\":true,\"data\":{\"x\":1.0258166674015277,\"y\":0.9748330591401646,\"tx\":3.569938136299638,\"transform\":\"translate(3.56994px, 0.733433px) scale(0.933649, 0.887246)\"}},{\"name\":\"deform area conserved\",\"pass\":true},{\"name\":\"drag release does not accidentally toggle save\",\"pass\":true},{\"name\":\"release returns to neutral\",\"pass\":true},{\"name\":\"pointercancel clears and settles\",\"pass\":true},{\"name\":\"lostpointercapture clears and settles\",\"pass\":true},{\"name\":\"Escape cancels\",\"pass\":true},{\"name\":\"tap still toggles save\",\"pass\":true},{\"name\":\"live scroll path retained without canvas uploads\",\"pass\":true},{\"name\":\"errors empty\",\"pass\":true}]\n  passed: 12\n  total: 12\n  tab_id: 2",
+      "success": true,
+      "page_url": "top-actions/confirmed-v4.html?menuColorStage=sdr-light"
+    },
+    "timestamp": "2026-12-13T12:11:22+08:00"
+  }
+}

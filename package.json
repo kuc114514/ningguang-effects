@@ -1,1 +1,27 @@
-{"name":"ningguang-effects","version":"0.0.0","description":"Private repository tooling; current surface engine in top-actions/","type":"module","license":"MIT","private":true,"exports":{".":"./src/index.js","./spring":"./src/spring.js"},"files":["src","README.md","README.en.md","docs/components.md","LICENSE"],"scripts":{"test":"node --test tests/spring.test.js && node tests/browser.mjs","check":"node --check src/index.js && python3 tools/check.py","build":"python3 tools/build-site.py"},"devDependencies":{"playwright-core":"1.58.2"}}
+{
+  "name": "ningguang-effects",
+  "version": "1.3.0-preview.1",
+  "description": "Original Web button-material preview and independent experimental motion modules",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "exports": {
+    ".": "./src/index.js",
+    "./spring": "./src/spring.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "README.en.md",
+    "docs/components.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/spring.test.js && node tests/browser.mjs",
+    "check": "node --check src/index.js && python3 tools/check.py",
+    "build": "python3 tools/build-site.py"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
+  }
+}

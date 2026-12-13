@@ -1,10 +1,12 @@
 # Ningguang Effects
 
-## Latest: confirmed v2 visual simulation preview
+## Latest: v4 button-material preview · v1.3.0-preview.1
 
-**[Open confirmed v2 (SDR light)](https://kuc114514.github.io/ningguang-effects/top-actions/confirmed-v2.html?menuColorStage=sdr-light)** · [Version notes and verification limits](top-actions/CONFIRMED-V2.md)
+**[Open v4 (SDR light)](https://kuc114514.github.io/ningguang-effects/top-actions/confirmed-v4.html?menuColorStage=sdr-light)** · [Version notes and verification limits](top-actions/V4.md) · [Changelog](CHANGELOG.md)
 
-Byte-frozen, original, fully inline HTML: button blur 4.2 and menu blur 10 CSS px, lighter shadows and brighter thin rims. Not native-equivalent. Performance optimizations exist, but sustained on-device FPS and complete neck-connection behavior have not passed acceptance. Both legacy demo entry URLs redirect here. The modular APIs below remain independent experiments, not the integration contract of this standalone file.
+Whole-toolbar background blur is disabled. This preview focuses on button-local live backdrop, directional rims and soft shadows, and fixes share-button motion leaking into the left navigation controls. Search/menu, draggable favorite and an A/B comparison remain available. This is a Web approximation, not native equivalence. Real-finger gestures, sustained FPS, cross-browser behavior and full neck connection remain unverified.
+
+Legacy demo entry URLs now redirect to v4. Frozen v2/v3 pages remain available for rollback. The v4 page is self-contained; the independent modular APIs below do **not** automatically inherit its new material pipeline. See the version notes before integrating.
 
 Original, framework-free Web material and touch-motion experiments. The current DOM surface engine and SVG search/menu adapter share a motion core. Not official OPPO / ColorOS components, not the system renderer, and not physical refraction or dispersion. No CDN or runtime dependencies.
 
@@ -51,7 +53,7 @@ The detailed documentation is in Chinese:
 
 **Current implementation: `top-actions/` on `main`.** This is experimental source, not a stable package. Pin a commit SHA for reproducible integration. Nothing has been published to npm.
 
-The [v1.0.0 Release](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0) is a historical research package and does not contain the current engine. There is no v1.1.0 Release. Earlier Web Components and research demos are documented separately in the archive.
+The [v1.0.0 Release](https://github.com/kuc114514/ningguang-effects/releases/tag/v1.0.0) is a historical research package and does not contain the current engine. v1.1.0-preview.1 and v1.2.0-preview.1 preserve v2/v3; v1.3.0-preview.1 is the current v4 preview. Earlier Web Components and research demos are documented separately in the archive.
 
 Supported DOM shapes are rounded rectangles, pills and ellipses, not arbitrary complex paths. CSS/SVG materials do not reproduce system fusion or optical refraction; the dark-gray demo background is not an adaptive dark material. Synthetic events and deterministic stepping do not certify hardware gestures, performance, accessibility or visual equivalence. Safari/Firefox, IME/text selection and complex coordinate transforms remain unverified. Idle scheduling optimizations exist, but sustained on-device FPS and complete neck-connection behavior remain unaccepted.
 

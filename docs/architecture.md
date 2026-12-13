@@ -1,5 +1,7 @@
 # 当前实现原理
 
+> 当前发布页面为 [v4 按钮材质预览](../top-actions/V4.md)。本文保留独立模块 API／历史模块测试说明；不代表模块已同步获得 v4 自包含页面的材质改动。默认演示入口已转到 v4。
+
 [项目首页](../README.md) · [Surface API](../top-actions/SURFACE.md) · [Top-actions API](../top-actions/REUSE.md) · [验证与限制](../top-actions/VALIDATION.md)
 
 ## 模块关系

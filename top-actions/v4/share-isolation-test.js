@@ -1,0 +1,11 @@
+const P=buttonPreview,A=P.api,R=refinement;R.setScene('content');R.setVariant('candidate');A.reset();A.advance(240);R.render();
+const tests=[],check=(name,pass,data)=>tests.push({name,pass:!!pass,data});
+const nav=()=>R.layers.filter(x=>x.nav).map(x=>({rect:x.nav.getBoundingClientRect().toJSON(),transforms:x.els.map(e=>e.style.transform)}));
+const baseline=JSON.stringify(nav()),hit=A.root.getElementById('searchHit'),b=hit.getBoundingClientRect(),node=P.integration.nodes.find(n=>n.which==='search');
+const ev=(type,dx,dy)=>hit.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,composed:true,button:0,pointerId:97,pointerType:'touch',clientX:b.x+b.width/2+dx,clientY:b.y+b.height/2+dy}));
+const frames=(n)=>{A.advance(n);P.integration.sync();node.life.step(.1);R.render();};
+ev('pointerdown',0,0);frames(35);check('share press activates own light',node.life.progress>0);check('left positions and scales fixed during share press',JSON.stringify(nav())===baseline,nav());
+ev('pointermove',28,15);frames(35);check('left positions and scales fixed during share drag',JSON.stringify(nav())===baseline,nav());
+ev('pointerup',28,15);frames(240);for(let i=0;i<300;i++)node.life.step(1/120);R.render();check('left positions and scales fixed after release',JSON.stringify(nav())===baseline);check('share light returns zero',node.life.progress===0);
+hit.click();frames(240);check('share click is local and does not open search',A.state.search===0&&document.querySelector('#status').textContent.includes('分享'));check('left unchanged after share click',JSON.stringify(nav())===baseline);
+const items=R.layers.filter(x=>x.nav);items[0].nav.click();check('back click independent',document.querySelector('#status').textContent.includes('返回'));P.scroller.scrollTop=290;items[1].nav.click();check('contents click independent',P.scroller.scrollTop===0&&document.querySelector('#status').textContent.includes('目录'));check('no errors',!previewErrors.length&&!previewConsoleErrors.length);P.scroller.scrollTop=290;R.render();return JSON.stringify({hidden:document.hidden,kind:'synthetic events and controlled advance only',tests});

@@ -1,0 +1,12 @@
+{
+  "version": "v1.3.0-preview.1",
+  "nativeEquivalent": false,
+  "baseSHA256": "72336a0581815a78dc315ed6dc5cd9885eda18082c4e2b1b8707b6317de41e64",
+  "outputSHA256": "5477b2a14244b609065b96bc22a7568ec41a33d8de5f6e67e611eeedd910de93",
+  "inputs": {
+    "build.py": "f5b12fb0121d4131846d1223142bc5a60801719000ac7f392c7a0dc07ac153aa",
+    "refinement.js": "8319a3e0a4a40f00130f81e5cdd092019fc75788d4222595cad667c6d9cd6e4c",
+    "refinement.css": "a8331ed80d26a5def095fd01a64f9ded921b6d80549c34e64bb25d5ff4540619"
+  },
+  "inlineScripts": 19
+}
